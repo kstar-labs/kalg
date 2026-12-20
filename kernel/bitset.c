@@ -133,6 +133,28 @@ bool kalg_bitset_test(const struct kalg_bitset *bitset, size_t bit)
             ((uint64_t)1U << (bit % 64U))) != 0U;
 }
 
+static size_t bitset_ctz64(uint64_t word)
+{
+    size_t bit = 0U;
+
+    while ((word & 1U) == 0U) {
+        word >>= 1U;
+        bit++;
+    }
+    return bit;
+}
+
+static size_t bitset_popcount64(uint64_t word)
+{
+    size_t count = 0U;
+
+    while (word != 0U) {
+        count += (size_t)(word & 1U);
+        word >>= 1U;
+    }
+    return count;
+}
+
 static bool bitset_find(const struct kalg_bitset *bitset, bool want_clear,
                         size_t *out)
 {
@@ -155,7 +177,7 @@ static bool bitset_find(const struct kalg_bitset *bitset, bool want_clear,
             word = ~word;
         }
         if (word != 0U) {
-            size_t bit = i * 64U + (size_t)__builtin_ctzll(word);
+            size_t bit = i * 64U + bitset_ctz64(word);
 
             if (bit < bitset->bit_count) {
                 *out = bit;
@@ -187,7 +209,7 @@ size_t kalg_bitset_count(const struct kalg_bitset *bitset)
         return 0U;
     words = bitset_word_count(bitset->bit_count);
     for (size_t i = 0U; i < words; i++)
-        count += (size_t)__builtin_popcountll(bitset->words[i]);
+        count += bitset_popcount64(bitset->words[i]);
     return count;
 }
 
