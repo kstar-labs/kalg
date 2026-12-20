@@ -1,0 +1,26 @@
+[package]
+name = "kalg"
+version = "0.1.0"
+license = "MIT"
+contract = "kalg-1"
+repository = "https://github.com/kstar-labs/kalg"
+include = ["include"]
+
+[build]
+sources = ["kpm/kalg_impl.c"]
+
+[generate]
+argv = ["make", "single-header"]
+version = "0.1.0"
+
+[support]
+arch = ["any"]
+platform = ["any"]
+
+[[artifact]]
+from = "build/single-header/kalg.h"
+to = "include/kalg.h"
+
+[[dependency]]
+name = "ktypes"
+version = "^0.1"
