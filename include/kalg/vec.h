@@ -29,6 +29,7 @@ kalg_status_t kalg_vec_push(struct kalg_vec *vec, const void *elem);
 kalg_status_t kalg_vec_push_unchecked(struct kalg_vec *vec,
                                       const void *elem);
 bool kalg_vec_pop(struct kalg_vec *vec, void *out);
+bool kalg_vec_remove_swap(struct kalg_vec *vec, size_t index);
 void *kalg_vec_at(struct kalg_vec *vec, size_t index);
 const void *kalg_vec_cat(const struct kalg_vec *vec, size_t index);
 void *kalg_vec_data(struct kalg_vec *vec);

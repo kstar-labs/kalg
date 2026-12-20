@@ -138,6 +138,19 @@ kalg_status_t kalg_vec_push(struct kalg_vec *vec, const void *elem)
     return kalg_vec_push_unchecked(vec, elem);
 }
 
+bool kalg_vec_remove_swap(struct kalg_vec *vec, size_t index)
+{
+    if (vec == NULL || index >= vec->len)
+        return false;
+    vec->len--;
+    if (index != vec->len) {
+        kalg_memcpy(vec->data + index * vec->elem_size,
+                    vec->data + vec->len * vec->elem_size,
+                    vec->elem_size);
+    }
+    return true;
+}
+
 bool kalg_vec_pop(struct kalg_vec *vec, void *out)
 {
     if (vec == NULL || vec->len == 0U)

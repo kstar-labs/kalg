@@ -366,6 +366,33 @@ static void test_vec(void)
         check_no_leaks();
     }
 
+    {
+        struct kalg_vec swap_vec;
+        int swap_values[5];
+
+        CHECK(kalg_vec_init(&swap_vec, sizeof(int), sizeof(int), &g_alloc) ==
+              KALG_OK);
+        for (int i = 0; i < 5; i++) {
+            swap_values[i] = i;
+            CHECK(kalg_vec_push(&swap_vec, &swap_values[i]) == KALG_OK);
+        }
+        CHECK(kalg_vec_remove_swap(&swap_vec, 1U));
+        CHECK(kalg_vec_len(&swap_vec) == 4U);
+        CHECK(*(const int *)kalg_vec_cat(&swap_vec, 0U) == 0);
+        CHECK(*(const int *)kalg_vec_cat(&swap_vec, 1U) == 4);
+        CHECK(*(const int *)kalg_vec_cat(&swap_vec, 2U) == 2);
+        CHECK(*(const int *)kalg_vec_cat(&swap_vec, 3U) == 3);
+        CHECK(!kalg_vec_remove_swap(&swap_vec, 4U));
+        CHECK(kalg_vec_remove_swap(&swap_vec, 3U));
+        CHECK(kalg_vec_len(&swap_vec) == 3U);
+        CHECK(kalg_vec_remove_swap(&swap_vec, 0U));
+        CHECK(kalg_vec_len(&swap_vec) == 2U);
+        CHECK(*(const int *)kalg_vec_cat(&swap_vec, 0U) == 2);
+        CHECK(*(const int *)kalg_vec_cat(&swap_vec, 1U) == 4);
+        kalg_vec_destroy(&swap_vec);
+        check_no_leaks();
+    }
+
     CHECK(kalg_vec_init_buffer(&vec, sizeof(int), sizeof(int), storage,
                                ARRAY_SIZE(storage)) == KALG_OK);
     for (int i = 0; i < 4; i++) {
